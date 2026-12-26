@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Cliente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="pole"></div>
+    <main>
+        <h1>Barbearia do Dan</h1>
+        <p id="msg" role="status">Carregando…</p>
+        <section id="entrar" hidden>
+            <form id="form-cliente">
+                <label for="nome">Digite seu nome para entrar na fila.</label>
+                <input id="nome" maxlength="40" placeholder="Seu nome" required>
+                <button>Entrar na fila</button>
+            </form>
+        </section>
+        <section id="meu" aria-live="assertive" hidden></section>
+        <details class="explica">
+            <summary>Como a fila funciona?</summary>
+            
+            <h3>NÃO é agendamento!</h3>
+            <p>Atendemos por ordem de chegada, não marcamos horário!</p>
+            
+            <h3>Do que se trata então?</h3>
+            <p>Uma forma mais simples de te atender! Você escreve seu nome e guarda sua senha. Quando a tela ficar verde, é por que chegou a sua vez. Nesse caso, diga seu código ao barbeiro para que ele possa confirmar seu atendimento.</p> 
+            
+            <h3>Era minha vez! O que aconteceu?</h3>
+            <p>O barbeiro te chamou e você não estava presente? Sem problemas!<br>Atendemos o próximo da fila; você vai ser chamado logo depois dele. 
+                <br><br><strong>CUIDADO:</strong> se você se ausentar de novo, você sai da fila.</p>
+        </details>
+    </main>
+    <script type="module" src="js/cliente.js"></script>
+</body>
+</html>

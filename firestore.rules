@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function barbeiro() {
+      return logado() && exists(/databases/$(database)/documents/barbeiros/$(request.auth.uid));
+    }
+
+    match /fila/{id} {
+      allow read: if logado();
+      allow create: if barbeiro() || (
+        logado() && request.auth.uid == id
+        && request.resource.data.keys().hasOnly(['nome','ordem','ausencias','emAtendimento','especial'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 40
+        && request.resource.data.ordem == request.time
+        && request.resource.data.ausencias == 0
+        && request.resource.data.emAtendimento == false
+        && request.resource.data.especial == false);
+      allow update, delete: if barbeiro();
+    }
+
+    match /codigos/{id} {
+      allow read: if barbeiro() || (logado() && request.auth.uid == id);
+      allow create, update: if logado() && request.auth.uid == id
+        && !exists(/databases/$(database)/documents/fila/$(id))
+        && request.resource.data.keys().hasOnly(['codigo'])
+        && request.resource.data.codigo.matches('^[0-9]{4}$');
+      allow delete: if barbeiro();
+    }
+
+    // Cadastrado somente pelo console do Firebase.
+    match /barbeiros/{id} {
+      allow read: if logado() && request.auth.uid == id;
+      allow write: if false;
+    }
+  }
+}

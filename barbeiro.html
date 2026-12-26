@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Barbeiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="pole"></div>
+<main>
+<h1>Barbearia do Dan</h1>
+<p id="msg" role="status">Carregando…</p>
+<section id="login" hidden>
+  <form id="form-login"><input id="email" type="email" placeholder="E-mail" aria-label="E-mail" required><input id="senha" type="password" placeholder="Senha" aria-label="Senha" required><button>Entrar</button></form>
+</section>
+<div id="painel" hidden>
+  <section id="atual"></section>
+  <section><h2>Inscrever cliente especial</h2><form id="form-especial"><input id="especial" maxlength="40" placeholder="Nome do cliente" aria-label="Nome do cliente especial" required><button>Adicionar à fila</button></form></section>
+  <section><h2>Fila</h2><ol id="lista"></ol></section>
+  <button id="sair">Sair</button>
+</div>
+</main>
+<script type="module" src="js/barbeiro.js"></script>
+</body>
+</html>
