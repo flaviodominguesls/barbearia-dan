@@ -24,3 +24,7 @@ export function el(tag, texto, classe) {
   if (classe) e.className = classe;
   return e;
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") location.reload();
+});
