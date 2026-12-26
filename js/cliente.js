@@ -39,3 +39,4 @@ try {
   onSnapshot(doc(db, "codigos", uid), s => { codigo = s.data()?.codigo; desenhar(); }, falhou);
   ouvirFila(db, f => { fila = f; $("msg").textContent = ""; desenhar(); }, falhou);
 } catch { falhou(); }
+
